@@ -1,0 +1,40 @@
+const express = require("express");
+
+const disasterCategoryController = require("../app/public/media/disasterCategoryController");
+const graphicInfoController = require("../app/public/media/graphicInfoController");
+const documentController = require("../app/public/media/documentController");
+const newsInformationController = require("../app/public/media/newsInformationController");
+const videoController = require("../app/public/media/videoController");
+const router = express.Router();
+
+/* Disaster Category Route */
+const disasterCategoryRoute = router.route("/disaster-category");
+disasterCategoryRoute.get(disasterCategoryController.validate("get"), disasterCategoryController.get);
+router.get("/disaster-category/list", disasterCategoryController.list);
+router.post("/disaster-category/data", disasterCategoryController.data);
+
+/* Graphic Info Route */
+const graphicInfoRoute = router.route("/graphicinfo");
+graphicInfoRoute.get(graphicInfoController.validate("get"), graphicInfoController.get);
+router.get("/graphicinfo/list", graphicInfoController.list);
+router.post("/graphicinfo/data", graphicInfoController.data);
+
+/* Document Route */
+const documentRoute = router.route("/document");
+documentRoute.get(documentController.validate("get"), documentController.get);
+router.get("/document/list", documentController.list);
+router.post("/document/data", documentController.data);
+
+/* News Information Route */
+const newsInformationRoute = router.route("/news-information");
+newsInformationRoute.get(newsInformationController.validate("get"), newsInformationController.get);
+router.get("/news-information/list", newsInformationController.list);
+router.post("/news-information/data", newsInformationController.data);
+
+/* Video Route */
+const videoRoute = router.route("/video");
+videoRoute.get(videoController.validate("get"), videoController.get);
+router.get("/video/list", videoController.list);
+router.post("/video/data", videoController.data);
+
+module.exports = router;

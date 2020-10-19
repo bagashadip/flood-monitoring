@@ -1,0 +1,74 @@
+const express = require("express");
+const app = express();
+const ejs = require("ejs");
+const pdf = require("html-pdf");
+const path = require("path");
+var fs = require("fs");
+
+let students = [
+  { name: "Joy", email: "joy@example.com", city: "New York", country: "USA" },
+  {
+    name: "John",
+    email: "John@example.com",
+    city: "San Francisco",
+    country: "USA",
+  },
+  {
+    name: "Clark",
+    email: "Clark@example.com",
+    city: "Seattle",
+    country: "USA",
+  },
+  {
+    name: "Watson",
+    email: "Watson@example.com",
+    city: "Boston",
+    country: "USA",
+  },
+  {
+    name: "Tony",
+    email: "Tony@example.com",
+    city: "Los Angels",
+    country: "USA",
+  },
+];
+
+module.exports = (req, res, next) => {
+  ejs.renderFile(
+    __dirname + "/test.ejs",
+    { students: students },
+    (err, data) => {
+      if (err) {
+        res.send(err);
+      } else {
+        let options = {
+          height: "11.7in",
+          width: "8.27in",
+          header: {
+            height: "20mm",
+          },
+          footer: {
+            height: "20mm",
+          },
+        };
+
+        pdf.create(data).toStream(function (err, stream) {
+          if (err) return res.send(err);
+          res.type("pdf");
+          stream.pipe(res);
+        });
+        /*
+        Or
+        Create Pdf File
+        pdf.create(data, options).toFile("public/report.pdf", function (err, data) {
+          if (err) {
+            res.send(err);
+          } else {
+            res.send("File created successfully");
+          }
+        });
+        */
+      }
+    }
+  );
+};

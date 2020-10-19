@@ -1,0 +1,146 @@
+const Sequelize = require("sequelize");
+const sequelize = require("../util/database");
+
+const mUser = require("./user");
+const mRole = require("./role");
+const mZone = require("./zone");
+const mUserRole = require("./userRole");
+const mModule = require("./module");
+const mAction = require("./action");
+const mStatus = require("./status");
+const mWorkflow = require("./workflow");
+const mWorkflowProcess = require("./workflowProcess");
+const mWorkflowProcessStatus = require("./workflowProcessStatus");
+const mFileCategory = require("./filecategory");
+const mFile = require("./file");
+const mPeringatanDini = require("./peringatanDini");
+const mGraphicInfo = require("./graphicInfo");
+const mDisasterCategory = require("./disasterCategory");
+const mNewsInformation = require("./newsInformation");
+const mVideo = require("./video");
+const mDocument = require("./document");
+
+const User = mUser(sequelize, Sequelize);
+const Role = mRole(sequelize, Sequelize);
+const Zone = mZone(sequelize, Sequelize);
+const UserRole = mUserRole(sequelize, Sequelize);
+const Module = mModule(sequelize, Sequelize);
+const Action = mAction(sequelize, Sequelize);
+const Status = mStatus(sequelize, Sequelize);
+const Workflow = mWorkflow(sequelize, Sequelize);
+const WorkflowProcess = mWorkflowProcess(sequelize, Sequelize);
+const WorkflowProcessStatus = mWorkflowProcessStatus(sequelize, Sequelize);
+const FileCategory = mFileCategory(sequelize, Sequelize);
+const File = mFile(sequelize, Sequelize);
+const PeringatanDini = mPeringatanDini(sequelize, Sequelize);
+const GraphicInfo = mGraphicInfo(sequelize, Sequelize);
+const DisasterCategory = mDisasterCategory(sequelize, Sequelize);
+const NewsInformation = mNewsInformation(sequelize, Sequelize);
+const Video = mVideo(sequelize, Sequelize);
+const Document = mDocument(sequelize, Sequelize);
+
+// Define Relations
+User.hasMany(UserRole);
+Zone.hasMany(UserRole);
+UserRole.belongsTo(User, {
+  foreignKey: "userId",
+});
+UserRole.belongsTo(Zone, {
+  foreignKey: "zoneId",
+});
+Role.hasMany(WorkflowProcess, { foreignKey: "roleId" });
+Workflow.hasMany(WorkflowProcess, { foreignKey: "workflowId" });
+WorkflowProcess.belongsTo(Workflow, { foreignKey: "workflowId" });
+WorkflowProcess.belongsTo(Role, { foreignKey: "roleId" });
+WorkflowProcess.hasMany(WorkflowProcessStatus, {
+  foreignKey: "workflowProcessId",
+});
+WorkflowProcessStatus.belongsTo(WorkflowProcess, {
+  foreignKey: "workflowProcessId",
+});
+Status.hasMany(WorkflowProcessStatus, { foreignKey: "status" });
+WorkflowProcessStatus.belongsTo(Status, {
+  foreignKey: "status",
+  as: "statusSlug",
+  targetKey: "slug",
+});
+FileCategory.hasMany(File);
+File.belongsTo(FileCategory, { foreignKey: "fileCategoryId" });
+
+GraphicInfo.belongsTo(DisasterCategory, {
+  foreignKey: "category",
+  as: "categoryName",
+  targetKey: "slug"
+});
+
+NewsInformation.belongsTo(DisasterCategory, {
+  foreignKey: "category",
+  as: "categoryName",
+  targetKey: "slug"
+});
+
+Status.hasMany(NewsInformation, { foreignKey: "status" });
+NewsInformation.belongsTo(Status, {
+  foreignKey: "status",
+  as: "tstatus",
+  targetKey: "slug",
+});
+
+NewsInformation.belongsTo(File, {
+  as: 'imageFile',
+  foreignKey: "news_image",
+});
+
+Status.hasMany(Video, { foreignKey: "status" });
+Video.belongsTo(Status, {
+  foreignKey: "status",
+  as: "tstatus",
+  targetKey: "slug",
+});
+
+Video.belongsTo(File, {
+  as: 'videoFile',
+  foreignKey: "video",
+});
+
+Document.belongsTo(DisasterCategory, {
+  foreignKey: "category",
+  as: "categoryName",
+  targetKey: "slug"
+});
+
+Document.belongsTo(File, {
+  as: 'documentFile',
+  foreignKey: "document_file",
+});
+
+async function authenticate() {
+  try {
+    await sequelize.authenticate();
+    console.log("Connection has been established successfully.");
+  } catch (error) {
+    console.error("Unable to connect to the database:", error);
+  }
+}
+authenticate();
+
+module.exports = {
+  User,
+  Role,
+  Zone,
+  UserRole,
+  Module,
+  Action,
+  Status,
+  Workflow,
+  WorkflowProcess,
+  WorkflowProcessStatus,
+  FileCategory,
+  File,
+  PeringatanDini,
+  GraphicInfo,
+  DisasterCategory,
+  NewsInformation,
+  Video,
+  Document
+};
