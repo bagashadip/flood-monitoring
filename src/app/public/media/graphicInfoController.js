@@ -17,25 +17,19 @@ module.exports = {
             as: "categoryName",
             attributes: ["name"],
         },
+        {
+            model: File,
+            as: "imagePath",
+            attributes: ["name", "path"],
+        },
+        {
+          model: File,
+            as: "pdfPath",
+            attributes: ["name", "path"],
+        },
       ],
     });
-    // res.json(mGraphicInfo);
-    for(let i = 0; i < mGraphicInfo.length; i++){
-      const mImage = await File.findAll({
-          where: {
-              id: mGraphicInfo[i].image_file
-          },
-          attributes: ["name", "path"]
-      });
-      mGraphicInfo[i].image_file = mImage;
-      const mPdf = await File.findAll({
-          where: {
-              id: mGraphicInfo[i].pdf_file
-          },
-          attributes: ["name", "path"]
-      });
-      mGraphicInfo[i].pdf_file = mPdf;
-    }
+
     const mDisasterCategory = await DisasterCategory.findAll({
       attributes: ["name"],
     });
@@ -48,7 +42,7 @@ module.exports = {
     var count = await GraphicInfo.count();
     var modules = await GraphicInfo.findAndCountAll(dataTableObj);
     const mDisasterCategory = await DisasterCategory.findAll({
-      attributes: ["name"],
+      attributes: ["name"]
     });
 
     for(let i = 0; i < modules.rows.length; i++){
@@ -99,26 +93,18 @@ module.exports = {
               as: "categoryName",
               attributes: ["name"],
           },
+          {
+              model: File,
+              as: "imagePath",
+              attributes: ["name", "path"],
+          },
+          {
+            model: File,
+              as: "pdfPath",
+              attributes: ["name", "path"],
+          },
       ],
     });
-
-    const mImage = await File.findAll({
-      where: {
-          id: mGraphicInfo.image_file
-      },
-      attributes: ["name", "path"]
-    });
-
-    mGraphicInfo["image_file"] = mImage;
-
-    const mPdf = await File.findAll({
-      where: {
-          id: mGraphicInfo.pdf_file
-      },
-      attributes: ["name", "path"]
-    });
-
-    mGraphicInfo["pdf_file"] = mPdf;
 
     // const mGraphicInfo = await GraphicInfo.findByPk(req.query.id);
     res.json(mGraphicInfo);
@@ -137,8 +123,6 @@ module.exports = {
           return Promise.reject("Data not found!");
         }
       });
-    const ruleTitle = body("title").trim().notEmpty();
-    const ruleCategory = body("category").trim().notEmpty();
 
     switch (type) {
       case "get":

@@ -73,6 +73,16 @@ GraphicInfo.belongsTo(DisasterCategory, {
   targetKey: "slug"
 });
 
+GraphicInfo.belongsTo(File, {
+  foreignKey: "image_file",
+  as: "imagePath"
+});
+
+GraphicInfo.belongsTo(File, {
+  foreignKey: "pdf_file",
+  as: "pdfPath"
+});
+
 NewsInformation.belongsTo(DisasterCategory, {
   foreignKey: "category",
   as: "categoryName",
@@ -87,7 +97,7 @@ NewsInformation.belongsTo(Status, {
 });
 
 NewsInformation.belongsTo(File, {
-  as: 'imageFile',
+  as: 'imagePath',
   foreignKey: "news_image",
 });
 
@@ -99,7 +109,7 @@ Video.belongsTo(Status, {
 });
 
 Video.belongsTo(File, {
-  as: 'videoFile',
+  as: 'videoPath',
   foreignKey: "video",
 });
 
@@ -110,7 +120,7 @@ Document.belongsTo(DisasterCategory, {
 });
 
 Document.belongsTo(File, {
-  as: 'documentFile',
+  as: 'documentPath',
   foreignKey: "document_file",
 });
 
