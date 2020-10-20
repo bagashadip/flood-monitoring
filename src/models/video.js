@@ -12,6 +12,7 @@ module.exports = (sequelize, DataTypes) => {
       title: DataTypes.STRING,
       video_detail: DataTypes.STRING,
       video: DataTypes.UUID,
+      embed_video: DataTypes.TEXT,
       tags: DataTypes.JSON,
       status: DataTypes.STRING,
       createdBy: DataTypes.UUID,
