@@ -10,7 +10,7 @@ module.exports = {
   // List
   list: async (req, res) => {
     const mGraphicInfo = await GraphicInfo.findAll({
-      attributes: ["id", "title", "category", "image_file", "pdf_file"],
+      attributes: ["id", "title", "category", "image_file", "pdf_file", "createdAt", "updatedAt"],
       include: [
         {
             model: DisasterCategory,
