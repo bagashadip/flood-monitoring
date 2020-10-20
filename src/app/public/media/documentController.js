@@ -10,7 +10,7 @@ module.exports = {
   // List
   list: async (req, res) => {
     const mDocument = await Document.findAll({
-      attributes: ["id", "title", "document_name", "category", "document_file"],
+      attributes: ["id", "title", "document_name", "category", "document_file", "createdAt", "updatedAt"],
       include: [
         {
             model: DisasterCategory,

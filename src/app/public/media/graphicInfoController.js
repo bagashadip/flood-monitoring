@@ -67,6 +67,7 @@ module.exports = {
       modules.rows[i].image_file = mImage;
       modules.rows[i].pdf_file = mPdf;
       modules.rows[i].category = mDisasterCategory.name;
+      // modules.rows[i].category = mDisasterCategory.name;
     }
 
     res.json({

@@ -10,7 +10,7 @@ module.exports = {
   // List
   list: async (req, res) => {
     const mNewsInformation = await NewsInformation.findAll({
-      attributes: ["id", "title", "news_detail", "category", "news_image", "tags", "status", "createdAt"],
+      attributes: ["id", "title", "news_detail", "category", "news_image", "tags", "status", "createdAt", "updatedAt"],
       include: [
         {
             model: DisasterCategory,
