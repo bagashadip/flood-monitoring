@@ -10,7 +10,7 @@ module.exports = {
   // List
   list: async (req, res) => {
     const mPeringatanDini = await PeringatanDini.findAll({
-      attributes: ["id", "json_data"],
+      attributes: ["id", "title", "text"],
     });
     res.json(mPeringatanDini);
   },
@@ -49,6 +49,8 @@ module.exports = {
     if (!(await req.user.hasAccess(_module, "create"))) {
       return error(res).permissionError();
     }
+
+    console.log(req.headers.authorization);
 
     const validation = validationResult(req);
     if (!validation.isEmpty()) {
@@ -111,13 +113,15 @@ module.exports = {
           return Promise.reject("Data not found!");
         }
       });
-    const ruleJsonData = body("json_data").trim().notEmpty();
+    const ruleTitle = body("title").trim().notEmpty();
+    const ruleText = body("text").trim().notEmpty();
 
     switch (type) {
       case "create":
         {
           return [
-            ruleJsonData,
+            ruleTitle,
+            ruleText
           ];
         }
         break;
@@ -125,7 +129,8 @@ module.exports = {
         {
           return [
             ruleId,
-            ruleJsonData.optional(),
+            ruleTitle.optional(),
+            ruleText.optional()
           ];
         }
         break;

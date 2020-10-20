@@ -5,6 +5,7 @@ const graphicInfoController = require("../app/public/media/graphicInfoController
 const documentController = require("../app/public/media/documentController");
 const newsInformationController = require("../app/public/media/newsInformationController");
 const videoController = require("../app/public/media/videoController");
+const peringatanDiniController = require("../app/public/api-cms/peringatanDiniController");
 const router = express.Router();
 
 /* Disaster Category Route */
@@ -36,5 +37,13 @@ const videoRoute = router.route("/video");
 videoRoute.get(videoController.validate("get"), videoController.get);
 router.get("/video/list", videoController.list);
 router.post("/video/data", videoController.data);
+
+/* Peringatan Dini Route */
+const peringatanDiniRoute = router.route("/peringatan-dini");
+peringatanDiniRoute.post(peringatanDiniController.validate("create"), peringatanDiniController.create);
+// peringatanDiniRoute.get(peringatanDiniController.validate("get"), peringatanDiniController.get);
+// peringatanDiniRoute.patch(peringatanDiniController.validate("update"), peringatanDiniController.update);
+// peringatanDiniRoute.delete(peringatanDiniController.validate("delete"), peringatanDiniController.delete);
+// router.post("/peringatan-dini/data", peringatanDiniController.data);
 
 module.exports = router;
