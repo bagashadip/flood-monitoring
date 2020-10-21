@@ -41,9 +41,10 @@ router.post("/video/data", videoController.data);
 /* Peringatan Dini Route */
 const peringatanDiniRoute = router.route("/peringatan-dini");
 peringatanDiniRoute.post(peringatanDiniController.validate("create"), peringatanDiniController.create);
-// peringatanDiniRoute.get(peringatanDiniController.validate("get"), peringatanDiniController.get);
+peringatanDiniRoute.get(peringatanDiniController.validate("get"), peringatanDiniController.get);
+router.get("/peringatan-dini/list", peringatanDiniController.list);
+router.post("/peringatan-dini/data", peringatanDiniController.data);
 // peringatanDiniRoute.patch(peringatanDiniController.validate("update"), peringatanDiniController.update);
 // peringatanDiniRoute.delete(peringatanDiniController.validate("delete"), peringatanDiniController.delete);
-// router.post("/peringatan-dini/data", peringatanDiniController.data);
 
 module.exports = router;

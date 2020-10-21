@@ -7,6 +7,35 @@ const datatable = require("../../../util/datatable");
 const { PeringatanDini } = require("../../../models/model");
 
 module.exports = {
+   // List
+  list: async (req, res) => {
+    const mPeringatanDini = await PeringatanDini.findAll({
+      attributes: ["id", "title", "text", "createdAt"],
+    });
+    res.json(mPeringatanDini);
+  },
+  // Datatable
+  data: async (req, res) => {
+    var dataTableObj = await datatable(req.body);
+    var count = await PeringatanDini.count();
+    var modules = await PeringatanDini.findAndCountAll(dataTableObj);
+
+    res.json({
+      recordsFiltered: modules.count,
+      recordsTotal: count,
+      items: modules.rows,
+    });
+  },
+  // Get One Row require ID
+  get: async (req, res) => {
+    const validation = validationResult(req);
+    if (!validation.isEmpty()) {
+      return error(res).validationError(validation.array());
+    }
+
+    const mPeringatanDini = await PeringatanDini.findByPk(req.query.id);
+    res.json(mPeringatanDini);
+  },
   // Create
   create: async (req, res) => {
     // if (!(await req.user.hasAccess(_module, "create"))) {
@@ -48,13 +77,18 @@ module.exports = {
     const ruleTitle = body("title").trim().notEmpty();
 
     switch (type) {
-      case "create":
-        {
-          return [
-            ruleTitle,
-            ruleText
-          ];
-        }
+        case "create":
+            {
+            return [
+                ruleTitle,
+                ruleText
+            ];
+            }
+        break;
+        case "get":
+            {
+                return [ruleId];
+            }
         break;
     }
   },
