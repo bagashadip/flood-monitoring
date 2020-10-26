@@ -6,6 +6,8 @@ const documentController = require("../app/public/media/documentController");
 const newsInformationController = require("../app/public/media/newsInformationController");
 const videoController = require("../app/public/media/videoController");
 const peringatanDiniController = require("../app/public/api-cms/peringatanDiniController");
+const faqCategoryController = require("../app/public/faq/faqCategoryController");
+const faqController = require("../app/public/faq/faqController");
 const router = express.Router();
 
 /* Disaster Category Route */
@@ -46,5 +48,17 @@ router.get("/peringatan-dini/list", peringatanDiniController.list);
 router.post("/peringatan-dini/data", peringatanDiniController.data);
 // peringatanDiniRoute.patch(peringatanDiniController.validate("update"), peringatanDiniController.update);
 // peringatanDiniRoute.delete(peringatanDiniController.validate("delete"), peringatanDiniController.delete);
+
+/* Faq Category Route */
+const faqCategoryRoute = router.route("/faq-category");
+faqCategoryRoute.get(faqCategoryController.validate("get"), faqCategoryController.get);
+router.get("/faq-category/list", faqCategoryController.list);
+router.post("/faq-category/data", faqCategoryController.data);
+
+/* Faq Route */
+const faqRoute = router.route("/faq");
+faqRoute.get(faqController.validate("get"), faqController.get);
+router.get("/faq/list", faqController.list);
+router.post("/faq/data", faqController.data);
 
 module.exports = router;

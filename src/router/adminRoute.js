@@ -19,6 +19,8 @@ const disasterCategoryController = require("../app/admin/media/disasterCategoryC
 const newsInformationController = require("../app/admin/media/newsInformationController");
 const videoController = require("../app/admin/media/videoController");
 const documentController = require("../app/admin/media/documentController");
+const faqCategoryController = require("../app/admin/faq/faqCategoryController");
+const faqController = require("../app/admin/faq/faqController");
 const router = express.Router();
 
 router.use(authMiddleware);
@@ -326,5 +328,49 @@ peringatanDiniRoute.patch(peringatanDiniController.validate("update"), peringata
 peringatanDiniRoute.delete(peringatanDiniController.validate("delete"), peringatanDiniController.delete);
 router.post("/peringatan-dini/data", peringatanDiniController.data);
 /* Peringatan Dini Route */
+
+/* Faq Category Route */
+const faqCategoryRoute = router.route("/faq-category");
+faqCategoryRoute.get(
+  faqCategoryController.validate("get"),
+  faqCategoryController.get
+);
+faqCategoryRoute.post(
+  faqCategoryController.validate("create"),
+  faqCategoryController.create
+);
+faqCategoryRoute.patch(
+  faqCategoryController.validate("update"),
+  faqCategoryController.update
+);
+faqCategoryRoute.delete(
+  faqCategoryController.validate("delete"),
+  faqCategoryController.delete
+);
+router.post("/faq-category/data", faqCategoryController.data);
+router.get("/faq-category/list", faqCategoryController.list);
+/* Faq Category Route */
+
+/* Faq Route */
+const faqRoute = router.route("/faq");
+faqRoute.get(
+  faqController.validate("get"),
+  faqController.get
+);
+faqRoute.post(
+  faqController.validate("create"),
+  faqController.create
+);
+faqRoute.patch(
+  faqController.validate("update"),
+  faqController.update
+);
+faqRoute.delete(
+  faqController.validate("delete"),
+  faqController.delete
+);
+router.post("/faq/data", faqController.data);
+router.get("/faq/list", faqController.list);
+/* Faq Route */
 
 module.exports = router;

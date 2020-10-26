@@ -19,6 +19,8 @@ const mDisasterCategory = require("./disasterCategory");
 const mNewsInformation = require("./newsInformation");
 const mVideo = require("./video");
 const mDocument = require("./document");
+const mFaqCategory = require("./faqCategory");
+const mFaq = require("./faq");
 
 const User = mUser(sequelize, Sequelize);
 const Role = mRole(sequelize, Sequelize);
@@ -38,6 +40,8 @@ const DisasterCategory = mDisasterCategory(sequelize, Sequelize);
 const NewsInformation = mNewsInformation(sequelize, Sequelize);
 const Video = mVideo(sequelize, Sequelize);
 const Document = mDocument(sequelize, Sequelize);
+const FaqCategory = mFaqCategory(sequelize, Sequelize);
+const Faq = mFaq(sequelize, Sequelize);
 
 // Define Relations
 User.hasMany(UserRole);
@@ -124,6 +128,18 @@ Document.belongsTo(File, {
   foreignKey: "document_file",
 });
 
+FaqCategory.belongsTo(DisasterCategory, {
+  foreignKey: "disaster_category",
+  as: "disasterCategory",
+  targetKey: "slug"
+});
+
+Faq.belongsTo(FaqCategory, {
+  foreignKey: "faq_category",
+  as: "faqCategory",
+  targetKey: "slug"
+});
+
 async function authenticate() {
   try {
     await sequelize.authenticate();
@@ -152,5 +168,7 @@ module.exports = {
   DisasterCategory,
   NewsInformation,
   Video,
-  Document
+  Document,
+  FaqCategory,
+  Faq
 };
