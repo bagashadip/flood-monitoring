@@ -8,6 +8,7 @@ const videoController = require("../app/public/media/videoController");
 const peringatanDiniController = require("../app/public/api-cms/peringatanDiniController");
 const faqCategoryController = require("../app/public/faq/faqCategoryController");
 const faqController = require("../app/public/faq/faqController");
+const apiController = require("../app/public/api/apiController");
 const router = express.Router();
 
 /* Disaster Category Route */
@@ -60,5 +61,10 @@ const faqRoute = router.route("/faq");
 faqRoute.get(faqController.validate("get"), faqController.get);
 router.get("/faq/list", faqController.list);
 router.post("/faq/data", faqController.data);
+
+/* API  */
+const apiRoute = router.route("/api-banjir");
+// apiRoute.get(apiController.validate("get"), apiController.get);
+router.get("/api-banjir/list", apiController.list);
 
 module.exports = router;
