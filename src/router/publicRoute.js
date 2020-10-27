@@ -62,9 +62,9 @@ faqRoute.get(faqController.validate("get"), faqController.get);
 router.get("/faq/list", faqController.list);
 router.post("/faq/data", faqController.data);
 
-/* API  */
+/* API Pantau Banjir */
 const apiRoute = router.route("/api-banjir");
-// apiRoute.get(apiController.validate("get"), apiController.get);
-router.get("/api-banjir/list", apiController.list);
+apiRoute.get(apiController.validate("get"), apiController.get);
+// router.get("/api-banjir/list", apiController.list);
 
 module.exports = router;
