@@ -9,6 +9,7 @@ const peringatanDiniController = require("../app/public/api-cms/peringatanDiniCo
 const faqCategoryController = require("../app/public/faq/faqCategoryController");
 const faqController = require("../app/public/faq/faqController");
 const apiController = require("../app/public/api/apiController");
+const sliderController = require("../app/public/layout/sliderController");
 const router = express.Router();
 
 /* Disaster Category Route */
@@ -66,5 +67,11 @@ router.post("/faq/data", faqController.data);
 const apiRoute = router.route("/api-banjir");
 apiRoute.get(apiController.validate("get"), apiController.get);
 // router.get("/api-banjir/list", apiController.list);
+
+/* Slider Route */
+const sliderRoute = router.route("/slider");
+sliderRoute.get(sliderController.validate("get"), sliderController.get);
+router.get("/slider/list", sliderController.list);
+router.post("/slider/data", sliderController.data);
 
 module.exports = router;

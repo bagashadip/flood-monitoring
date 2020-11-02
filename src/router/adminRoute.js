@@ -21,6 +21,7 @@ const videoController = require("../app/admin/media/videoController");
 const documentController = require("../app/admin/media/documentController");
 const faqCategoryController = require("../app/admin/faq/faqCategoryController");
 const faqController = require("../app/admin/faq/faqController");
+const sliderController = require("../app/admin/layout/sliderController");
 const router = express.Router();
 
 router.use(authMiddleware);
@@ -372,5 +373,27 @@ faqRoute.delete(
 router.post("/faq/data", faqController.data);
 router.get("/faq/list", faqController.list);
 /* Faq Route */
+
+/* Slider Route */
+const sliderRoute = router.route("/slider");
+sliderRoute.get(
+  sliderController.validate("get"),
+  sliderController.get
+);
+sliderRoute.post(
+  sliderController.validate("create"),
+  sliderController.create
+);
+sliderRoute.patch(
+  sliderController.validate("update"),
+  sliderController.update
+);
+sliderRoute.delete(
+  sliderController.validate("delete"),
+  sliderController.delete
+);
+router.post("/slider/data", sliderController.data);
+router.get("/slider/list", sliderController.list);
+/* Slider Route */
 
 module.exports = router;

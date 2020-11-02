@@ -21,6 +21,7 @@ const mVideo = require("./video");
 const mDocument = require("./document");
 const mFaqCategory = require("./faqCategory");
 const mFaq = require("./faq");
+const mSlider = require("./slider");
 
 const User = mUser(sequelize, Sequelize);
 const Role = mRole(sequelize, Sequelize);
@@ -42,6 +43,7 @@ const Video = mVideo(sequelize, Sequelize);
 const Document = mDocument(sequelize, Sequelize);
 const FaqCategory = mFaqCategory(sequelize, Sequelize);
 const Faq = mFaq(sequelize, Sequelize);
+const Slider = mSlider(sequelize, Sequelize);
 
 // Define Relations
 User.hasMany(UserRole);
@@ -140,6 +142,13 @@ Faq.belongsTo(FaqCategory, {
   targetKey: "slug"
 });
 
+Status.hasMany(Slider, { foreignKey: "status" });
+Slider.belongsTo(Status, {
+  foreignKey: "status",
+  as: "tstatus",
+  targetKey: "slug",
+});
+
 async function authenticate() {
   try {
     await sequelize.authenticate();
@@ -170,5 +179,6 @@ module.exports = {
   Video,
   Document,
   FaqCategory,
-  Faq
+  Faq,
+  Slider
 };
