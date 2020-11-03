@@ -22,6 +22,8 @@ const documentController = require("../app/admin/media/documentController");
 const faqCategoryController = require("../app/admin/faq/faqCategoryController");
 const faqController = require("../app/admin/faq/faqController");
 const sliderController = require("../app/admin/layout/sliderController");
+const imageCategoryController = require("../app/admin/media/imageCategoryController");
+const galleryController = require("../app/admin/media/galleryController");
 const router = express.Router();
 
 router.use(authMiddleware);
@@ -395,5 +397,49 @@ sliderRoute.delete(
 router.post("/slider/data", sliderController.data);
 router.get("/slider/list", sliderController.list);
 /* Slider Route */
+
+/* Image Gallery Category Route */
+const imageCategoryRoute = router.route("/image-category");
+imageCategoryRoute.get(
+  imageCategoryController.validate("get"),
+  imageCategoryController.get
+);
+imageCategoryRoute.post(
+  imageCategoryController.validate("create"),
+  imageCategoryController.create
+);
+imageCategoryRoute.patch(
+  imageCategoryController.validate("update"),
+  imageCategoryController.update
+);
+imageCategoryRoute.delete(
+  imageCategoryController.validate("delete"),
+  imageCategoryController.delete
+);
+router.post("/image-category/data", imageCategoryController.data);
+router.get("/image-category/list", imageCategoryController.list);
+/* Image Gallery Category Route */
+
+/* Gallery Route */
+const galleryRoute = router.route("/gallery");
+galleryRoute.get(
+  galleryController.validate("get"),
+  galleryController.get
+);
+galleryRoute.post(
+  galleryController.validate("create"),
+  galleryController.create
+);
+galleryRoute.patch(
+  galleryController.validate("update"),
+  galleryController.update
+);
+galleryRoute.delete(
+  galleryController.validate("delete"),
+  galleryController.delete
+);
+router.post("/gallery/data", galleryController.data);
+router.get("/gallery/list", galleryController.list);
+/* Gallery Route */
 
 module.exports = router;

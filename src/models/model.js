@@ -22,6 +22,8 @@ const mDocument = require("./document");
 const mFaqCategory = require("./faqCategory");
 const mFaq = require("./faq");
 const mSlider = require("./slider");
+const mImageCategory = require("./imageCategory");
+const mGallery = require("./gallery");
 
 const User = mUser(sequelize, Sequelize);
 const Role = mRole(sequelize, Sequelize);
@@ -44,6 +46,8 @@ const Document = mDocument(sequelize, Sequelize);
 const FaqCategory = mFaqCategory(sequelize, Sequelize);
 const Faq = mFaq(sequelize, Sequelize);
 const Slider = mSlider(sequelize, Sequelize);
+const ImageCategory = mImageCategory(sequelize, Sequelize);
+const Gallery = mGallery(sequelize, Sequelize);
 
 // Define Relations
 User.hasMany(UserRole);
@@ -154,6 +158,17 @@ Slider.belongsTo(File, {
   foreignKey: "image",
 });
 
+Gallery.belongsTo(ImageCategory, {
+  foreignKey: "image_category",
+  as: "imageCategory",
+  targetKey: "slug"
+});
+
+Gallery.belongsTo(File, {
+  as: 'imagePath',
+  foreignKey: "image",
+});
+
 
 async function authenticate() {
   try {
@@ -186,5 +201,7 @@ module.exports = {
   Document,
   FaqCategory,
   Faq,
-  Slider
+  Slider,
+  ImageCategory,
+  Gallery
 };
