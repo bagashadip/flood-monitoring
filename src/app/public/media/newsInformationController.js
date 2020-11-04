@@ -23,6 +23,9 @@ module.exports = {
             attributes: ["name", "path"],
         },
       ],
+      order: [
+        ['createdAt', 'DESC']
+      ]
     });
 
     const mDisasterCategory = await DisasterCategory.findAll({
