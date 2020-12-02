@@ -10,7 +10,7 @@ module.exports = {
   // List
   list: async (req, res) => {
     const mVideo = await Video.findAll({
-      attributes: ["id", "title", "video_detail", "video", "tags", "status", "createdAt"],
+      attributes: ["id", "title", "video_detail", "video", "tags", "status", "video_date", "createdAt"],
       include: [
         {
             model: File,

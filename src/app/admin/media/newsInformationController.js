@@ -22,7 +22,9 @@ module.exports = {
 
     var dataTableObj = await datatable(req.body);
     var count = await NewsInformation.count();
-    var modules = await NewsInformation.findAndCountAll(dataTableObj);
+    var modules = await NewsInformation.findAndCountAll(
+      dataTableObj,
+    );
 
     res.json({
       recordsFiltered: modules.count,
@@ -115,6 +117,7 @@ module.exports = {
     const ruleCategory = body("category").trim().notEmpty();
     const ruleNewsDetail = body("news_detail").trim().notEmpty();
     const ruleStatus = body("status").trim().notEmpty();
+    // const ruleNewsDate = body("news_date").notEmpty();
 
     switch (type) {
       case "create":
@@ -124,6 +127,7 @@ module.exports = {
             ruleCategory,
             ruleNewsDetail,
             ruleStatus
+            // ruleNewsDate
           ];
         }
         break;
@@ -135,6 +139,7 @@ module.exports = {
             ruleCategory.optional(),
             ruleNewsDetail.optional(),
             ruleStatus.optional()
+            // ruleNewsDate.optional()
           ];
         }
         break;

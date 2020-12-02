@@ -10,7 +10,7 @@ module.exports = {
   // List
   list: async (req, res) => {
     const mVideo = await Video.findAll({
-      attributes: ["id", "title", "video_detail", "video", "embed_video", "tags", "status", "createdAt", "updatedAt"],
+      attributes: ["id", "title", "video_detail", "video", "embed_video", "tags", "status", "video_date", "createdAt", "updatedAt"],
     });
     res.json(mVideo);
   },
@@ -115,6 +115,7 @@ module.exports = {
     const ruleVideoDetail = body("video_detail").trim().notEmpty();
     const ruleStatus = body("status").trim().notEmpty();
     const ruleEmbedVideo = body("embed_video").trim().notEmpty();
+    const ruleVideoDate = body("video_date").notEmpty();
 
     switch (type) {
       case "create":
@@ -123,7 +124,8 @@ module.exports = {
             ruleTitle,
             ruleVideoDetail,
             ruleStatus,
-            ruleEmbedVideo
+            ruleEmbedVideo,
+            ruleVideoDate
           ];
         }
         break;
@@ -134,7 +136,8 @@ module.exports = {
             ruleTitle.optional(),
             ruleVideoDetail.optional(),
             ruleStatus.optional(),
-            ruleEmbedVideo.optional()
+            ruleEmbedVideo.optional(),
+            ruleVideoDate.optional()
           ];
         }
         break;

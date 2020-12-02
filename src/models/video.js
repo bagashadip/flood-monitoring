@@ -15,6 +15,7 @@ module.exports = (sequelize, DataTypes) => {
       embed_video: DataTypes.TEXT,
       tags: DataTypes.JSON,
       status: DataTypes.STRING,
+      video_date: DataTypes.DATE,
       createdBy: DataTypes.UUID,
       updatedBy: DataTypes.UUID,
     },
