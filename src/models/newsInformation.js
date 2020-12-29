@@ -16,6 +16,7 @@ module.exports = (sequelize, DataTypes) => {
       tags: DataTypes.JSON,
       status: DataTypes.STRING,
       news_date: DataTypes.DATE,
+      news_url: DataTypes.TEXT,
       createdBy: DataTypes.UUID,
       updatedBy: DataTypes.UUID,
     },

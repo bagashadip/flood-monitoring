@@ -4,7 +4,11 @@ const { body, query, validationResult } = require("express-validator");
 const Sequelize = require("sequelize");
 const error = require("../../../util/errors");
 const datatable = require("../../../util/datatable");
-const { Gallery } = require("../../../models/model");
+const { Gallery, File } = require("../../../models/model");
+const path = require("path");
+const uploadPath = "./../../../../public/uploads/";
+var dateWatermark = require('jimp-watermark');
+const { upload } = require("../../upload/uploadController");
 
 module.exports = {
   // List
@@ -60,6 +64,19 @@ module.exports = {
       createdBy: req.user.id,
     }).save();
 
+    const mFile = await File.findByPk(gallery['image']);
+    var imgName = mFile['name'];
+    let _path = uploadPath;
+    _path = _path + 'gallery/' + gallery['image'] + '/' + imgName;
+    const dirFile = path.join(__dirname + _path);
+    var options = {
+        'text': gallery['image_date'],
+        'textSize': 8, //Should be between 1-8
+        'color': 'white',
+        'dstPath' : dirFile
+    };
+    dateWatermark.addTextWatermark(dirFile, options);
+
     res.json({ status: true, id: gallery.id });
   },
   // Update
@@ -77,6 +94,21 @@ module.exports = {
       { ...req.body, updatedBy: req.user.id },
       { where: { id: req.query.id } }
     );
+
+    console.log(req.body.image);
+
+    const mFile = await File.findByPk(req.body.image);
+    var imgName = mFile['name'];
+    let _path = uploadPath;
+    _path = _path + 'gallery/' + req.body.image + '/' + imgName;
+    const dirFile = path.join(__dirname + _path);
+    var options = {
+        'text': req.body.image_date,
+        'textSize': 8, //Should be between 1-8
+        'color': 'white',
+        'dstPath' : dirFile
+    };
+    dateWatermark.addTextWatermark(dirFile, options);
 
     res.send({ status: true });
   },
