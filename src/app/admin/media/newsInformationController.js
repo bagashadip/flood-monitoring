@@ -10,7 +10,7 @@ module.exports = {
   // List
   list: async (req, res) => {
     const mNewsInformation = await NewsInformation.findAll({
-      attributes: ["id", "title", "news_detail", "category", "news_image", "news_url", "tags", "status", "createdAt"],
+      attributes: ["id", "title", "news_detail", "category", "news_image", "news_date", "news_url", "tags", "status", "createdAt"],
     });
     res.json(mNewsInformation);
   },
@@ -117,6 +117,7 @@ module.exports = {
     const ruleCategory = body("category").trim().notEmpty();
     const ruleNewsDetail = body("news_detail").trim().notEmpty();
     const ruleStatus = body("status").trim().notEmpty();
+    const ruleNewsDate = body("news_date").trim().notEmpty();
     const ruleNewsUrl = body("news_url");
 
     switch (type) {
@@ -126,7 +127,9 @@ module.exports = {
             ruleTitle,
             ruleCategory,
             ruleNewsDetail,
-            ruleStatus
+            ruleStatus,
+            ruleNewsDate,
+            ruleNewsUrl
             // ruleNewsDate
           ];
         }
@@ -139,7 +142,8 @@ module.exports = {
             ruleCategory.optional(),
             ruleNewsDetail.optional(),
             ruleStatus.optional(),
-            ruleNewsUrl.optional()
+            ruleNewsUrl.optional(),
+            ruleNewsDate.optional()
           ];
         }
         break;
