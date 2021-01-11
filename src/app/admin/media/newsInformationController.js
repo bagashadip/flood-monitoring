@@ -119,6 +119,7 @@ module.exports = {
     const ruleStatus = body("status").trim().notEmpty();
     const ruleNewsDate = body("news_date").trim().notEmpty();
     const ruleNewsUrl = body("news_url");
+    const ruleNewsImage = body("news_image");
 
     switch (type) {
       case "create":
@@ -129,7 +130,8 @@ module.exports = {
             ruleNewsDetail,
             ruleStatus,
             ruleNewsDate,
-            ruleNewsUrl
+            ruleNewsUrl,
+            ruleNewsImage
             // ruleNewsDate
           ];
         }
@@ -143,7 +145,8 @@ module.exports = {
             ruleNewsDetail.optional(),
             ruleStatus.optional(),
             ruleNewsUrl.optional(),
-            ruleNewsDate.optional()
+            ruleNewsDate.optional(),
+            ruleNewsImage.optional()
           ];
         }
         break;
