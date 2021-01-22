@@ -7,7 +7,8 @@ const datatable = require("../../../util/datatable");
 const { Gallery, File } = require("../../../models/model");
 const path = require("path");
 const uploadPath = "./../../../../public/uploads/";
-var dateWatermark = require('jimp-watermark');
+const { formatFullDate, formatTime, formatDay, formatMonth } = require('node-format-date');
+var Jimp = require('jimp');
 const { upload } = require("../../upload/uploadController");
 
 module.exports = {
@@ -69,13 +70,25 @@ module.exports = {
     let _path = uploadPath;
     _path = _path + 'gallery/' + gallery['image'] + '/' + imgName;
     const dirFile = path.join(__dirname + _path);
-    var options = {
-        'text': gallery['image_date'],
-        'textSize': 8, //Should be between 1-8
-        'color': 'white',
-        'dstPath' : dirFile
-    };
-    dateWatermark.addTextWatermark(dirFile, options);
+    Jimp.read(dirFile, (err, image) => {
+      if (err) throw err;
+      Jimp.loadFont(Jimp.FONT_SANS_32_WHITE, (err, font) => {
+        var w = image.bitmap.width;
+        var h = image.bitmap.height;
+        var ts = new Date(gallery['image_date']);
+        let text = formatFullDate(ts);
+        var textWidth = Jimp.measureText(font, text);
+        var textHight = Jimp.measureTextHeight(font, text);
+        image.print(
+            font,
+            (w - 10) - textWidth, (h - 10) - textHight,
+            {
+              text: text,
+            },
+            textWidth, textHight
+          ).write(dirFile); // save
+      });
+    });
 
     res.json({ status: true, id: gallery.id });
   },
@@ -102,13 +115,23 @@ module.exports = {
     let _path = uploadPath;
     _path = _path + 'gallery/' + req.body.image + '/' + imgName;
     const dirFile = path.join(__dirname + _path);
-    var options = {
-        'text': req.body.image_date,
-        'textSize': 8, //Should be between 1-8
-        'color': 'white',
-        'dstPath' : dirFile
-    };
-    dateWatermark.addTextWatermark(dirFile, options);
+    Jimp.read(dirFile, (err, image) => {
+      if (err) throw err;
+      Jimp.loadFont(Jimp.FONT_SANS_32_WHITE, (err, font) => {
+        var w = image.bitmap.width;
+        var h = image.bitmap.height;
+        var ts = new Date(req.body.image_date);
+        let text = formatFullDate(ts);
+        var textWidth = Jimp.measureText(font, text);
+        var textHight = Jimp.measureTextHeight(font, text);
+        image
+          .print(font, (w - 10) - textWidth, (h - 10) - textHight,
+            {
+            text: text,
+            }, textWidth, textHight)
+          .write(dirFile); // save
+      });
+    });
 
     res.send({ status: true });
   },
