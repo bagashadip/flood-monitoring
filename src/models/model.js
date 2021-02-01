@@ -24,6 +24,10 @@ const mFaq = require("./faq");
 const mSlider = require("./slider");
 const mImageCategory = require("./imageCategory");
 const mGallery = require("./gallery");
+const mRainFall = require("./rainFall");
+const mCity = require("./city");
+const mDisctrict = require("./district");
+const mVillage = require("./village");
 
 const User = mUser(sequelize, Sequelize);
 const Role = mRole(sequelize, Sequelize);
@@ -48,6 +52,10 @@ const Faq = mFaq(sequelize, Sequelize);
 const Slider = mSlider(sequelize, Sequelize);
 const ImageCategory = mImageCategory(sequelize, Sequelize);
 const Gallery = mGallery(sequelize, Sequelize);
+const RainFall = mRainFall(sequelize, Sequelize);
+const City = mCity(sequelize, Sequelize);
+const District = mDisctrict(sequelize, Sequelize);
+const Village = mVillage(sequelize, Sequelize);
 
 // Define Relations
 User.hasMany(UserRole);
@@ -169,6 +177,21 @@ Gallery.belongsTo(File, {
   foreignKey: "image",
 });
 
+RainFall.belongsTo(City, {
+  foreignKey: "city_id",
+  as: "cityData",
+});
+
+RainFall.belongsTo(District, {
+  foreignKey: "district_id",
+  as: "districtData",
+});
+
+RainFall.belongsTo(Village, {
+  foreignKey: "village_id",
+  as: "villageData",
+});
+
 
 async function authenticate() {
   try {
@@ -203,5 +226,9 @@ module.exports = {
   Faq,
   Slider,
   ImageCategory,
-  Gallery
+  Gallery,
+  RainFall,
+  City,
+  District,
+  Village
 };

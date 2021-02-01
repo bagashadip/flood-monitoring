@@ -24,6 +24,8 @@ const faqController = require("../app/admin/faq/faqController");
 const sliderController = require("../app/admin/layout/sliderController");
 const imageCategoryController = require("../app/admin/media/imageCategoryController");
 const galleryController = require("../app/admin/media/galleryController");
+const rainFallController = require("../app/admin/integration/rainFallController");
+const territoryController = require("../app/admin/master/territoryController");
 const router = express.Router();
 
 router.use(authMiddleware);
@@ -441,5 +443,32 @@ galleryRoute.delete(
 router.post("/gallery/data", galleryController.data);
 router.get("/gallery/list", galleryController.list);
 /* Gallery Route */
+
+/* Rain Fall Route */
+const rainFallRoute = router.route("/rain-fall");
+rainFallRoute.get(
+  rainFallController.validate("get"),
+  rainFallController.get
+);
+rainFallRoute.post(
+  rainFallController.validate("create"),
+  rainFallController.create
+);
+rainFallRoute.patch(
+  rainFallController.validate("update"),
+  rainFallController.update
+);
+rainFallRoute.delete(
+  rainFallController.validate("delete"),
+  rainFallController.delete
+);
+router.post("/rain-fall/data", rainFallController.data);
+router.get("/rain-fall/list", rainFallController.list);
+/* Rain Fall Route */
+
+/* Terrotory Route */
+router.get("/city/list", territoryController.listCity);
+router.get("/district/list", territoryController.listDistrict);
+router.get("/village/list", territoryController.listVillage);
 
 module.exports = router;

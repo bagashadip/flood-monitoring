@@ -141,5 +141,13 @@ module.exports = {
     ]);
   },
 
-  down: (queryInterface, Sequelize) => {},
+  // down: (queryInterface, Sequelize) => {},
+  down: async (queryInterface, Sequelize) => {
+    await queryInterface.bulkDelete('zones', null, {});
+    await queryInterface.bulkDelete('actions', null, {});
+    await queryInterface.bulkDelete('modules', null, {});
+    await queryInterface.bulkDelete('roles', null, {});
+    await queryInterface.bulkDelete('users', null, {});
+    await queryInterface.bulkDelete('userRoles', null, {});
+  }
 };
