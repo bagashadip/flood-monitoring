@@ -46,6 +46,8 @@ module.exports = {
         attributes: ["name"]
       }
     ];
+    console.log(req.user)
+    dataTableObj.where = {createdBy: req.user.id};
     var count = await RainFall.count();
     var modules = await RainFall.findAndCountAll(
       dataTableObj,
