@@ -4,7 +4,7 @@ const { body, query, validationResult } = require("express-validator");
 const Sequelize = require("sequelize");
 const error = require("../../../util/errors");
 const datatable = require("../../../util/datatable");
-const { RainFall, City, District, Village } = require("../../../models/model");
+const { RainFall, City, District, Village, UserRole } = require("../../../models/model");
 const util = require('util')
 
 module.exports = {
@@ -47,7 +47,18 @@ module.exports = {
       }
     ];
 
-    dataTableObj.where = {createdBy: req.user.id};
+    const mUserRole = await UserRole.findOne({
+      where: {
+        userId: req.user.id
+      }
+    });
+    console.log("TESTTT======== " + mUserRole.roles[0])
+
+    let checkRole = mUserRole.roles.includes("admin-curah-hujan");
+    if(checkRole){
+      dataTableObj.where = {createdBy: req.user.id};
+    }
+
     var count = await RainFall.count();
     var modules = await RainFall.findAndCountAll(
       dataTableObj,
