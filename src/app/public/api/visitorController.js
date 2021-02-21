@@ -136,25 +136,5 @@ module.exports = {
       process.exitCode = 1;
     });
     main(...process.argv.slice(2));
-
-    // const validation = validationResult(req);
-    // if (!validation.isEmpty()) {
-    //   return error(res).validationError(validation.array());
-    // }
-
-    // var dateString = req.query.date;
-    // Promise.all([
-    //     fetch('http://apps.smartcity.jakarta.go.id/pantau-banjir-v3/api/report/flood-gates/'+dateString).then(resp => resp.json()),
-    //     fetch('http://apps.smartcity.jakarta.go.id/pantau-banjir-v3/api/report/observation-posts/'+dateString).then(resp => resp.json()),
-    //     fetch('http://apps.smartcity.jakarta.go.id/pantau-banjir-v3/api/report/pump-houses/'+dateString).then(resp => resp.json())
-    // ]).then((values) => {
-    //     var resultData = {
-    //         "floodGates": values[0],
-    //         "observationPosts": values[1],
-    //         "pumpHouses": values[2]
-    //     };
-
-    //     res.json(resultData);
-    // });
   },
 };
