@@ -121,14 +121,17 @@ module.exports = {
         response.rows.forEach(row => {
           result.total += parseInt(row.metricValues[0].value);
         });
-
-        res.json(result);
       };
       
-      runRealtimeReport();
-      runYesterdayReport();
-      runLast7DaysReport();
-      runTotalReport();
+
+      Promise.all([
+        runRealtimeReport(),
+        runYesterdayReport(),
+        runLast7DaysReport(),
+        runTotalReport()
+      ]).then(() => {
+        res.json(result);
+      });
     }
     
     process.on('unhandledRejection', err => {
