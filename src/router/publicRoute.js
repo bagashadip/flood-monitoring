@@ -11,6 +11,7 @@ const faqController = require("../app/public/faq/faqController");
 const apiController = require("../app/public/api/apiController");
 const sliderController = require("../app/public/layout/sliderController");
 const galleryController = require("../app/public/media/galleryController");
+const visitorController = require("../app/public/api/visitorController");
 const router = express.Router();
 
 /* Disaster Category Route */
@@ -80,5 +81,8 @@ router.get("/gallery/listPerYear", galleryController.listPerYear);
 router.get("/gallery/listPerMonth", galleryController.listPerMonth);
 router.get("/gallery/listByMonthYear", galleryController.listByMonthYear);
 router.post("/gallery/data", galleryController.data);
+
+/*  Visitor Route */
+router.get("/visitor", visitorController.get);
 
 module.exports = router;
