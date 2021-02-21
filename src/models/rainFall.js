@@ -13,7 +13,7 @@ module.exports = (sequelize, DataTypes) => {
       district_id: DataTypes.STRING,
       village_id: DataTypes.STRING,
       location_tool: DataTypes.TEXT,
-      report_time: DataTypes.TIME,
+      report_time: DataTypes.STRING,
       report_date: DataTypes.DATEONLY,
       rainfall_intensity_rate: DataTypes.STRING,
       desc: DataTypes.TEXT,

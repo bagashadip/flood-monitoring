@@ -26,6 +26,7 @@ const imageCategoryController = require("../app/admin/media/imageCategoryControl
 const galleryController = require("../app/admin/media/galleryController");
 const rainFallController = require("../app/admin/integration/rainFallController");
 const territoryController = require("../app/admin/master/territoryController");
+const rainFallExcelController = require("../app/admin/report/rainFallExcelController");
 const router = express.Router();
 
 router.use(authMiddleware);
@@ -470,5 +471,8 @@ router.get("/rain-fall/list", rainFallController.list);
 router.get("/city/list", territoryController.listCity);
 router.get("/district/list", territoryController.listDistrict);
 router.get("/village/list", territoryController.listVillage);
+
+/* RainFall Excel */
+router.get("/rainfall/export", rainFallExcelController.generate);
 
 module.exports = router;

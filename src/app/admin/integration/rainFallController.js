@@ -4,7 +4,7 @@ const { body, query, validationResult } = require("express-validator");
 const Sequelize = require("sequelize");
 const error = require("../../../util/errors");
 const datatable = require("../../../util/datatable");
-const { RainFall, City, District, Village } = require("../../../models/model");
+const { RainFall, City, District, Village, UserRole } = require("../../../models/model");
 const util = require('util')
 
 module.exports = {
@@ -46,6 +46,19 @@ module.exports = {
         attributes: ["name"]
       }
     ];
+
+    const mUserRole = await UserRole.findOne({
+      where: {
+        userId: req.user.id
+      }
+    });
+    console.log("TESTTT======== " + mUserRole.roles[0])
+
+    let checkRole = mUserRole.roles.includes("admin-curah-hujan");
+    if(checkRole){
+      dataTableObj.where = {createdBy: req.user.id};
+    }
+
     var count = await RainFall.count();
     var modules = await RainFall.findAndCountAll(
       dataTableObj,
@@ -58,7 +71,7 @@ module.exports = {
     }
 
     // console.log("TEST DATA ====================" + util.inspect(modules, {showHidden: false, depth: null}))
-    console.log("TEST DATA ===========" + JSON.stringify({items: modules.rows}))
+    // console.log("TEST DATA ===========" + JSON.stringify({items: modules.rows}))
     res.json({
       recordsFiltered: modules.count,
       recordsTotal: count,
@@ -147,9 +160,9 @@ module.exports = {
           return Promise.reject("Data not found!");
         }
       });
-    const ruleCityId = body("city_id").notEmpty();
-    const ruleDistrictId = body("district_id").notEmpty();
-    const ruleVillageId = body("village_id").notEmpty();
+    // const ruleCityId = body("city_id").notEmpty();
+    // const ruleDistrictId = body("district_id").notEmpty();
+    // const ruleVillageId = body("village_id").notEmpty();
     const ruleReportTime = body("report_time").notEmpty();
     const ruleReportDate = body("report_date").notEmpty();
     const ruleRainfallIntensityRate = body("rainfall_intensity_rate").notEmpty();
@@ -159,9 +172,6 @@ module.exports = {
       case "create":
         {
           return [
-            ruleCityId,
-            ruleDistrictId,
-            ruleVillageId,
             ruleReportTime,
             ruleReportDate,
             ruleRainfallIntensityRate,
@@ -174,9 +184,6 @@ module.exports = {
         {
           return [
             ruleId,
-            ruleCityId.optional(),
-            ruleDistrictId.optional(),
-            ruleVillageId.optional(),
             ruleReportTime.optional(),
             ruleReportDate.optional(),
             ruleRainfallIntensityRate.optional(),

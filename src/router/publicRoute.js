@@ -12,6 +12,7 @@ const apiController = require("../app/public/api/apiController");
 const sliderController = require("../app/public/layout/sliderController");
 const galleryController = require("../app/public/media/galleryController");
 const visitorController = require("../app/public/api/visitorController");
+const rainFallExcelController = require("../app/admin/report/rainFallExcelController");
 const router = express.Router();
 
 /* Disaster Category Route */
@@ -84,5 +85,8 @@ router.post("/gallery/data", galleryController.data);
 
 /*  Visitor Route */
 router.get("/visitor", visitorController.get);
+
+/* RainFall Excel */
+router.get("/rainfall/export", rainFallExcelController.generate);
 
 module.exports = router;
