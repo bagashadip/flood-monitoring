@@ -45,7 +45,7 @@ module.exports = {
     // const filePath = './../../../../public/uploads/excel/excel-from-js.xlsx';
 
     let _path = uploadPath;
-    _path = _path + 'excel/' + 'rainfall-excel.xlsx';
+    _path = _path + 'excel/' + 'Export-Data-Curah-Hujan.xlsx';
     const filePath = path.join(__dirname + _path);
     exportRainFallToExcel(mRainFall, workSheetColumnNames, workSheetName, filePath);
 
