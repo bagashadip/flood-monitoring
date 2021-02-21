@@ -46,7 +46,7 @@ module.exports = {
         attributes: ["name"]
       }
     ];
-    console.log(req.user)
+
     dataTableObj.where = {createdBy: req.user.id};
     var count = await RainFall.count();
     var modules = await RainFall.findAndCountAll(
@@ -60,7 +60,7 @@ module.exports = {
     }
 
     // console.log("TEST DATA ====================" + util.inspect(modules, {showHidden: false, depth: null}))
-    console.log("TEST DATA ===========" + JSON.stringify({items: modules.rows}))
+    // console.log("TEST DATA ===========" + JSON.stringify({items: modules.rows}))
     res.json({
       recordsFiltered: modules.count,
       recordsTotal: count,
@@ -92,7 +92,10 @@ module.exports = {
     if (!validation.isEmpty()) {
       return error(res).validationError(validation.array());
     }
-
+    console.log("============ " + req.user.email.substring(0, 4))
+    req.body.city_id = req.user.email.substring(0, 4)
+    req.body.district_id = req.user.email.substring(0, 6)
+    req.body.village_id = req.user.email.substring(0, 10)
     const rainFall = await new RainFall({
       ...req.body,
       createdBy: req.user.id,
@@ -149,9 +152,9 @@ module.exports = {
           return Promise.reject("Data not found!");
         }
       });
-    const ruleCityId = body("city_id").notEmpty();
-    const ruleDistrictId = body("district_id").notEmpty();
-    const ruleVillageId = body("village_id").notEmpty();
+    // const ruleCityId = body("city_id").notEmpty();
+    // const ruleDistrictId = body("district_id").notEmpty();
+    // const ruleVillageId = body("village_id").notEmpty();
     const ruleReportTime = body("report_time").notEmpty();
     const ruleReportDate = body("report_date").notEmpty();
     const ruleRainfallIntensityRate = body("rainfall_intensity_rate").notEmpty();
@@ -161,9 +164,6 @@ module.exports = {
       case "create":
         {
           return [
-            ruleCityId,
-            ruleDistrictId,
-            ruleVillageId,
             ruleReportTime,
             ruleReportDate,
             ruleRainfallIntensityRate,
@@ -176,9 +176,6 @@ module.exports = {
         {
           return [
             ruleId,
-            ruleCityId.optional(),
-            ruleDistrictId.optional(),
-            ruleVillageId.optional(),
             ruleReportTime.optional(),
             ruleReportDate.optional(),
             ruleRainfallIntensityRate.optional(),
