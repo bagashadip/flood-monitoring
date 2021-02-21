@@ -92,10 +92,7 @@ module.exports = {
     if (!validation.isEmpty()) {
       return error(res).validationError(validation.array());
     }
-    console.log("============ " + req.user.email.substring(0, 4))
-    req.body.city_id = req.user.email.substring(0, 4)
-    req.body.district_id = req.user.email.substring(0, 6)
-    req.body.village_id = req.user.email.substring(0, 10)
+
     const rainFall = await new RainFall({
       ...req.body,
       createdBy: req.user.id,
