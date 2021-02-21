@@ -177,21 +177,6 @@ Gallery.belongsTo(File, {
   foreignKey: "image",
 });
 
-RainFall.belongsTo(City, {
-  foreignKey: "city_id",
-  as: "cityData",
-});
-
-RainFall.belongsTo(District, {
-  foreignKey: "district_id",
-  as: "districtData",
-});
-
-RainFall.belongsTo(Village, {
-  foreignKey: "village_id",
-  as: "villageData",
-});
-
 
 async function authenticate() {
   try {

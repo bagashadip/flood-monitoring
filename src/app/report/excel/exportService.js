@@ -15,9 +15,9 @@ const exportExcel = (data, workSheetColumnNames, workSheetName, filePath) => {
 const exportRainFallToExcel = (rainFalls, workSheetColumnNames, workSheetName, filePath) => {
     const data = rainFalls.map(rainFall => {
         return [
-            rainFall.cityData.name,
-            rainFall.districtData.name,
-            rainFall.villageData.name,
+            rainFall.city_name,
+            rainFall.district_name,
+            rainFall.village_name,
             rainFall.village_id,
             rainFall.location_tool,
             rainFall.report_time,

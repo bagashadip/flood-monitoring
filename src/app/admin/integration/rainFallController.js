@@ -4,14 +4,16 @@ const { body, query, validationResult } = require("express-validator");
 const Sequelize = require("sequelize");
 const error = require("../../../util/errors");
 const datatable = require("../../../util/datatable");
-const { RainFall, City, District, Village, UserRole } = require("../../../models/model");
-const util = require('util')
+const { RainFall, City, District, Village, UserRole, User } = require("../../../models/model");
+const util = require('util');
+const { Op } = require("sequelize");
+const sequelize = require("../../../util/database");
 
 module.exports = {
   // List
   list: async (req, res) => {
     const mRainFall = await RainFall.findAll({
-      attributes: ["id", "city_id", "district_id", "village_id", "location_tool", "report_time", "report_date", "rainfall_intensity_rate", "desc", "createdAt"],
+      attributes: ["id", "city_name", "district_name", "village_name", "village_id", "location_tool", "report_time", "report_date", "rainfall_intensity_rate", "desc", "createdAt"],
       include: [
         {
           model: City,
@@ -29,30 +31,13 @@ module.exports = {
     }
 
     var dataTableObj = await datatable(req.body);
-    dataTableObj.include = [
-      {
-        model: City,
-        as: "cityData",
-        attributes: ["name"]
-      },
-      {
-        model: District,
-        as: "districtData",
-        attributes: ["name"]
-      },
-      {
-        model: Village,
-        as: "villageData",
-        attributes: ["name"]
-      }
-    ];
 
+    // console.log(dataTableObj);
     const mUserRole = await UserRole.findOne({
       where: {
         userId: req.user.id
       }
     });
-    console.log("TESTTT======== " + mUserRole.roles[0])
 
     let checkRole = mUserRole.roles.includes("admin-curah-hujan");
     if(checkRole){
@@ -64,12 +49,7 @@ module.exports = {
       dataTableObj,
     );
 
-    for(let i = 0; i < modules.rows.length; i++){
-      modules.rows[i].city_id = modules.rows[i].cityData.name;
-      modules.rows[i].district_id = modules.rows[i].districtData.name;
-      modules.rows[i].village_id = modules.rows[i].villageData.name;
-    }
-
+      console.log("++=+++++=" + JSON.stringify({items: modules.rows}))
     // console.log("TEST DATA ====================" + util.inspect(modules, {showHidden: false, depth: null}))
     // console.log("TEST DATA ===========" + JSON.stringify({items: modules.rows}))
     res.json({

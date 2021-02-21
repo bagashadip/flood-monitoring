@@ -468,6 +468,23 @@ router.get("/rain-fall/list", rainFallController.list);
 /* Rain Fall Route */
 
 /* Terrotory Route */
+const cityRoute = router.route("/city");
+cityRoute.get(
+  territoryController.validate("getCityById"),
+  territoryController.getCityById
+);
+
+const districtRoute = router.route("/district");
+districtRoute.get(
+  territoryController.validate("getDistrictById"),
+  territoryController.getDistrictById
+);
+
+const villageRoute = router.route("/village");
+villageRoute.get(
+  territoryController.validate("getVillageById"),
+  territoryController.getVillageById
+);
 router.get("/city/list", territoryController.listCity);
 router.get("/district/list", territoryController.listDistrict);
 router.get("/village/list", territoryController.listVillage);
