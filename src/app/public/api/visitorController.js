@@ -126,9 +126,9 @@ module.exports = {
 
       Promise.all([
         runRealtimeReport(),
-        runYesterdayReport(),
-        runLast7DaysReport(),
-        runTotalReport()
+        // runYesterdayReport(),
+        // runLast7DaysReport(),
+        // runTotalReport()
       ]).then(() => {
         res.json(result);
       });
