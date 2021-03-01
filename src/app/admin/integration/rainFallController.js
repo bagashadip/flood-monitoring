@@ -89,10 +89,10 @@ module.exports = {
     let currDate = new moment();
     let timeFirst = moment('00:00:00 AM', 'hh:mm:ss a');
     let timeSecond = moment('06:59:59 AM', 'hh:mm:ss a');
-    let timeNow = moment(currDate, 'h:mm:ss a');
+    let timeNow = moment(req.body.report_time, 'h:mm:ss a');
     console.log(req.body.report_time);
     if(timeNow.isAfter(timeFirst) && timeNow.isBefore(timeSecond)){
-      let dateVal = moment(currDate, 'YYYY-MM-DD');
+      let dateVal = moment(req.body.report_date, 'YYYY-MM-DD');
       dateVal.subtract(1, "days");
       req.body.report_date = dateVal.format('YYYY-MM-DD');
       // req.body['report_time'] = timeNow.format('HH:mm:ss');
