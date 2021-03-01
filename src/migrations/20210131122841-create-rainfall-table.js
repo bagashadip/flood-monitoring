@@ -8,12 +8,16 @@ module.exports = {
         primaryKey: true,
         type: Sequelize.UUID,
       },
-      city_id: {
-        type: Sequelize.STRING(4),
+      city_name: {
+        type: Sequelize.STRING(255),
         allowNull: false
       },
-      district_id: {
-        type: Sequelize.STRING(7),
+      district_name: {
+        type: Sequelize.STRING(255),
+        allowNull: false
+      },
+      village_name: {
+        type: Sequelize.STRING(255),
         allowNull: false
       },
       village_id: {
@@ -33,7 +37,7 @@ module.exports = {
         allowNull: false
       },
       rainfall_intensity_rate: {
-        type: Sequelize.STRING,
+        type: Sequelize.INTEGER,
         allowNull: false
       },
       desc: {

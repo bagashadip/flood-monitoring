@@ -491,5 +491,6 @@ router.get("/village/list", territoryController.listVillage);
 
 /* RainFall Excel */
 router.get("/rainfall/export", rainFallExcelController.generate);
+router.get("/rainfall/export-filter", rainFallExcelController.exportFilter);
 
 module.exports = router;

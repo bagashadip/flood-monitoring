@@ -51,6 +51,9 @@ module.exports = {
   listVillage: async (req, res) => {
     const mVillage = await Village.findAll({
       attributes: ["id", "name"],
+      order: [
+        ['name', 'ASC']
+      ]
     });
     res.json(mVillage);
   },

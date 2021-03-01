@@ -9,7 +9,7 @@ module.exports = {
   },
   down: (queryInterface, Sequelize) => {
     return queryInterface.changeColumn('rainfalls', 'report_time', {
-      type: Sequelize.STRING,
+      type: Sequelize.TIME,
       allowNull: true,
     });
   },

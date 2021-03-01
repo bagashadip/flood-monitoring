@@ -8,6 +8,7 @@ const { RainFall, City, District, Village, UserRole, User } = require("../../../
 const util = require('util');
 const { Op } = require("sequelize");
 const sequelize = require("../../../util/database");
+const moment = require("moment");
 
 module.exports = {
   // List
@@ -84,6 +85,18 @@ module.exports = {
       return error(res).validationError(validation.array());
     }
 
+    let currDate = new moment();
+    let timeFirst = moment('00:00:00 AM', 'hh:mm:ss a');
+    let timeSecond = moment('06:59:59 AM', 'hh:mm:ss a');
+    let timeNow = moment(currDate, 'h:mm:ss a');
+    console.log(timeNow.format('HH:mm:ss'));
+    if(timeNow.isAfter(timeFirst) && timeNow.isBefore(timeSecond)){
+      let dateVal = moment(currDate, 'YYYY-MM-DD');
+      dateVal.subtract(1, "days");
+      req.body.report_date = dateVal.format('YYYY-MM-DD');
+      req.body['report_time'] = timeNow.format('HH:mm:ss');
+    }
+    req.body.report_time = timeNow.format('HH:mm:ss');
     const rainFall = await new RainFall({
       ...req.body,
       createdBy: req.user.id,
@@ -143,7 +156,7 @@ module.exports = {
     // const ruleCityId = body("city_id").notEmpty();
     // const ruleDistrictId = body("district_id").notEmpty();
     // const ruleVillageId = body("village_id").notEmpty();
-    const ruleReportTime = body("report_time").notEmpty();
+    // const ruleReportTime = body("report_time").notEmpty();
     const ruleReportDate = body("report_date").notEmpty();
     const ruleRainfallIntensityRate = body("rainfall_intensity_rate").notEmpty();
     const ruleDesc = body("desc");
@@ -152,7 +165,7 @@ module.exports = {
       case "create":
         {
           return [
-            ruleReportTime,
+            // ruleReportTime,
             ruleReportDate,
             ruleRainfallIntensityRate,
             ruleDesc
@@ -164,7 +177,7 @@ module.exports = {
         {
           return [
             ruleId,
-            ruleReportTime.optional(),
+            // ruleReportTime.optional(),
             ruleReportDate.optional(),
             ruleRainfallIntensityRate.optional(),
             ruleDesc.optional()

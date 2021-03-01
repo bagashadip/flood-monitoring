@@ -13,6 +13,7 @@ const sliderController = require("../app/public/layout/sliderController");
 const galleryController = require("../app/public/media/galleryController");
 const visitorController = require("../app/public/api/visitorController");
 const rainFallExcelController = require("../app/admin/report/rainFallExcelController");
+const currentTimeStampController = require("../app/admin/master/currentTimeStampController");
 const router = express.Router();
 
 /* Disaster Category Route */
@@ -84,9 +85,13 @@ router.get("/gallery/listByMonthYear", galleryController.listByMonthYear);
 router.post("/gallery/data", galleryController.data);
 
 /*  Visitor Route */
-router.get("/visitor", visitorController.get);
+// router.get("/visitor", visitorController.get);
 
 /* RainFall Excel */
 router.get("/rainfall/export", rainFallExcelController.generate);
+router.get("/rainfall/export-filter", rainFallExcelController.exportFilter);
+
+/* Current TimeStamp */
+router.get("/timestamp/getcurr", currentTimeStampController.getTimestamp);
 
 module.exports = router;
