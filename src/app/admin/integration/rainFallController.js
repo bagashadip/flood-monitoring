@@ -85,18 +85,23 @@ module.exports = {
       return error(res).validationError(validation.array());
     }
 
-    let currDate = new moment();
+    // let currDate = new moment();
+    let utcTime = "Mon Mar 01 2021 20:15:11 GMT+0000";
+
+    var localDate = moment.utc(utcTime ).local().format('YYYY-MM-DD HH:mm:ss');
+    console.log(localDate)
+
     let timeFirst = moment('00:00:00 AM', 'hh:mm:ss a');
     let timeSecond = moment('06:59:59 AM', 'hh:mm:ss a');
-    let timeNow = moment(currDate, 'h:mm:ss a');
-    console.log(timeNow.format('HH:mm:ss'));
+    let timeNow = moment.utc(localDate, 'h:mm:ss a').local();
+    // console.log(timeNow.format('HH:mm:ss'));
     if(timeNow.isAfter(timeFirst) && timeNow.isBefore(timeSecond)){
-      let dateVal = moment(currDate, 'YYYY-MM-DD');
+      let dateVal = moment.utc(localDate, 'YYYY-MM-DD').local();
       dateVal.subtract(1, "days");
       req.body.report_date = dateVal.format('YYYY-MM-DD');
       req.body['report_time'] = timeNow.format('HH:mm:ss');
     }
-    req.body.report_time = timeNow.format('HH:mm:ss');
+    req.body.report_time = timeNow.format('hh:mm:ss');
     const rainFall = await new RainFall({
       ...req.body,
       createdBy: req.user.id,
