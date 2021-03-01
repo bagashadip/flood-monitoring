@@ -467,6 +467,11 @@ router.post("/rain-fall/data", rainFallController.data);
 router.get("/rain-fall/list", rainFallController.list);
 /* Rain Fall Route */
 
+/* RainFall Excel */
+router.get("/rainfall/export", rainFallExcelController.generate);
+router.get("/rain-fall/export-filter", rainFallExcelController.exportFilter);
+router.post("/rain-fall/export-filter/data", rainFallExcelController.data);
+
 /* Terrotory Route */
 const cityRoute = router.route("/city");
 cityRoute.get(
@@ -489,8 +494,5 @@ router.get("/city/list", territoryController.listCity);
 router.get("/district/list", territoryController.listDistrict);
 router.get("/village/list", territoryController.listVillage);
 
-/* RainFall Excel */
-router.get("/rainfall/export", rainFallExcelController.generate);
-router.get("/rainfall/export-filter", rainFallExcelController.exportFilter);
 
 module.exports = router;

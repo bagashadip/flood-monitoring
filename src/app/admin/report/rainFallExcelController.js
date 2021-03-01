@@ -4,7 +4,7 @@ const { body, query, validationResult } = require("express-validator");
 const Sequelize = require("sequelize");
 const error = require("../../../util/errors");
 const datatable = require("../../../util/datatable");
-const { RainFall, City, District, Village, UserRole } = require("../../../models/model");
+const { RainFall, UserRole } = require("../../../models/model");
 const util = require('util');
 const uploadPath = "./../../../../public/uploads/";
 const exportRainFallToExcel = require('../../report/excel/exportService');
@@ -68,6 +68,38 @@ module.exports = {
 
     res.download(filePath);
     // res.json({ status: true, data: exp });
+  },
+  // Datatable
+  data: async (req, res) => {
+    if (!(await req.user.hasAccess(_module, "view"))) {
+      return error(res).permissionError();
+    }
+
+    var dataTableObj = await datatable(req.body);
+
+    // console.log(dataTableObj);
+    const mUserRole = await UserRole.findOne({
+      where: {
+        userId: req.user.id
+      }
+    });
+
+    let checkRole = mUserRole.roles.includes("admin-curah-hujan");
+    if(checkRole){
+      dataTableObj.where = {createdBy: req.user.id};
+    }
+
+    var count = await RainFall.count();
+    var modules = await RainFall.findAndCountAll(
+      dataTableObj,
+    );
+
+    res.json({
+      recordsFiltered: modules.count,
+      recordsTotal: count,
+      items: modules.rows,
+    });
+
   },
   generate: async (req, res) => {
     if (!(await req.user.hasAccess(_module, "create"))) {
