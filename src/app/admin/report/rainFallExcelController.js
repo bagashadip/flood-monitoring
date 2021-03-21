@@ -102,9 +102,9 @@ module.exports = {
 
   },
   generate: async (req, res) => {
-    if (!(await req.user.hasAccess(_module, "create"))) {
-      return error(res).permissionError();
-    }
+    // if (!(await req.user.hasAccess(_module, "create"))) {
+    //   return error(res).permissionError();
+    // }
 
     const validation = validationResult(req);
     if (!validation.isEmpty()) {

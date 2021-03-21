@@ -40,9 +40,24 @@ module.exports = {
       }
     });
 
+
+    var regNum = /\d+/g;
+    var userWalkot = req.user.email.match(regNum);
+    if(userWalkot === null){
+      userWalkot = req.user.email;
+    }
+    console.log("============== " + userWalkot.toString());
     let checkRole = mUserRole.roles.includes("admin-curah-hujan");
-    if(checkRole){
-      dataTableObj.where = {createdBy: req.user.id};
+    if(userWalkot.toString().length === 4){
+      dataTableObj.where = {
+        village_id: {
+          [Op.like]: userWalkot + '%'
+        }
+      }
+    }else{
+      if(checkRole){
+        dataTableObj.where = {createdBy: req.user.id};
+      }
     }
 
     var count = await RainFall.count();
