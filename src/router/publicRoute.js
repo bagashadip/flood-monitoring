@@ -14,6 +14,7 @@ const galleryController = require("../app/public/media/galleryController");
 // const visitorController = require("../app/public/api/visitorController");
 const rainFallExcelController = require("../app/admin/report/rainFallExcelController");
 const currentTimeStampController = require("../app/admin/master/currentTimeStampController");
+const peringatanDiniApiController = require("../app/public/api/peringatanDiniApiController");
 const router = express.Router();
 
 /* Disaster Category Route */
@@ -21,6 +22,10 @@ const disasterCategoryRoute = router.route("/disaster-category");
 disasterCategoryRoute.get(disasterCategoryController.validate("get"), disasterCategoryController.get);
 router.get("/disaster-category/list", disasterCategoryController.list);
 router.post("/disaster-category/data", disasterCategoryController.data);
+
+/* Peringatan Dini APi Route */
+router.post("/peringatan-dini-api", peringatanDiniApiController.update);
+router.get("/peringatan-dini-api/list", peringatanDiniApiController.list);
 
 /* Graphic Info Route */
 const graphicInfoRoute = router.route("/graphicinfo");
