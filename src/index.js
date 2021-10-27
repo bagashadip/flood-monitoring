@@ -6,7 +6,6 @@ const cors = require("cors");
 const timeout = require("connect-timeout");
 const config = require("./config/app.js");
 // const { Faq } = require("./models/model");
-const { PeringatanDiniApi } = require("./models/model")
 
 require("dotenv").config();
 
@@ -56,10 +55,12 @@ app.use((err, req, res, next) => {
 var cron = require('node-cron');
 
 cron.schedule('* * * * *', async (req, res) => {
+  const { PeringatanDiniApi } = require("./models/model");
   const axios = require('axios');
-  axios.get('http://10.15.92.76:8080/rest-api-bmkg/auth', { headers: { 'x-username': 'BPBDBMKG!!', 'x-password': 'S4lamT4ngguh!#' } }).then(resp => {
-    console.log(resp.data.response.token);
-    axios.get('http://10.15.92.76:8080/rest-api-bmkg/peringatan-dini', { headers: { 'x-username': 'BPBDBMKG!!', 'x-token': resp.data.response.token} }).then(async (res) => {
+
+  axios.post('http://10.15.92.76:8080/rest-api-bmkg/auth', {}, { headers: { 'x-username': 'BPBDBMKG!!', 'x-password': 'S4lamT4ngguh!#' } }).then(resp => {
+    console.log(resp.data.response);
+    axios.post('http://10.15.92.76:8080/rest-api-bmkg/peringatan-dini', {}, { headers: { 'x-username': 'BPBDBMKG!!', 'x-token': resp.data.response.token} }).then(async (res) => {
       console.log(res.data);
 
       // axios.post(config.url + "/public/peringatan-dini-api", {
@@ -72,8 +73,6 @@ cron.schedule('* * * * *', async (req, res) => {
         { json_data: res.data },
         { where: {} }
       );
-
-      // res.send({ status: true });
 
     }).catch(err => {
       console.log(err);
