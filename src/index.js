@@ -72,7 +72,7 @@ cron.schedule("* * * * *", async (req, res) => {
           {},
           {
             headers: {
-              "x-username": "BPBDBMKG!!",
+              "x-username": "BPBD!!",
               "x-token": resp.data.response.token,
             },
           }
