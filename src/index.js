@@ -52,34 +52,52 @@ app.use((err, req, res, next) => {
   }
 });
 
-var cron = require('node-cron');
+var cron = require("node-cron");
 
-cron.schedule('* * * * *', async (req, res) => {
+cron.schedule("* * * * *", async (req, res) => {
   const { PeringatanDiniApi } = require("./models/model");
-  const axios = require('axios');
+  const axios = require("axios");
 
-  axios.post('http://10.15.92.76:8080/rest-api-bmkg/auth', {}, { headers: { 'x-username': 'BPBDBMKG!!', 'x-password': 'S4lamT4ngguh!#' } }).then(resp => {
-    console.log(resp.data.response);
-    axios.post('http://10.15.92.76:8080/rest-api-bmkg/peringatan-dini', {}, { headers: { 'x-username': 'BPBDBMKG!!', 'x-token': resp.data.response.token} }).then(async (res) => {
-      console.log(res.data);
+  axios
+    .post(
+      "http://10.15.92.221/api-master/auth",
+      {},
+      { headers: { "x-username": "BPBD!!", "x-password": "S4lamT4ngguh##" } }
+    )
+    .then((resp) => {
+      console.log(resp.data.response);
+      axios
+        .post(
+          "http://10.15.92.221/api-master/bmkg/peringatanDini",
+          {},
+          {
+            headers: {
+              "x-username": "BPBDBMKG!!",
+              "x-token": resp.data.response.token,
+            },
+          }
+        )
+        .then(async (res) => {
+          console.log(res.data);
 
-      // axios.post(config.url + "/public/peringatan-dini-api", {
-      //   json_data: res.data
-      // }).then(res => {
-      //   console.log(res);
-      // });
+          // axios.post(config.url + "/public/peringatan-dini-api", {
+          //   json_data: res.data
+          // }).then(res => {
+          //   console.log(res);
+          // });
 
-      await PeringatanDiniApi.update(
-        { json_data: res.data },
-        { where: {} }
-      );
-
-    }).catch(err => {
+          await PeringatanDiniApi.update(
+            { json_data: res.data },
+            { where: {} }
+          );
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+    })
+    .catch((err) => {
       console.log(err);
     });
-  }).catch(err => {
-    console.log(err);
-  });
 });
 
 app.listen({ port: config.port }, () => {
