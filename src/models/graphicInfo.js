@@ -13,6 +13,7 @@ module.exports = (sequelize, DataTypes) => {
       image_file: DataTypes.UUID,
       pdf_file: DataTypes.UUID,
       status: DataTypes.STRING,
+      date: DataTypes.DATEONLY,
       createdBy: DataTypes.UUID,
       updatedBy: DataTypes.UUID,
     },
