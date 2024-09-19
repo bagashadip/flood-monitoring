@@ -54,50 +54,60 @@ app.use((err, req, res, next) => {
 
 var cron = require("node-cron");
 
-cron.schedule("* * * * *", async (req, res) => {
-  const { PeringatanDiniApi } = require("./models/model");
+cron.schedule("*/3 * * * *", async (req, res) => {
+  const { PeringatanDiniApi, Prakicu } = require("./models/model");
   const axios = require("axios");
 
+  // Axios start
   axios
-    .post(
-      "http://10.15.92.221/api-master/auth",
-      {},
-      { headers: { "x-username": "BPBD!!", "x-password": "S4lamT4ngguh##" } }
-    )
-    .then((resp) => {
-      console.log(resp.data.response);
-      axios
-        .post(
-          "http://10.15.92.221/api-master/bmkg/peringatanDini",
-          {},
-          {
-            headers: {
-              "x-username": "BPBD!!",
-              "x-token": resp.data.response.token,
-            },
-          }
-        )
-        .then(async (res) => {
-          console.log(res.data);
+  .post(
+    "https://api-bpbd.jakarta.go.id/api-prod/auth",
+    {},
+    { headers: { "x-username": "u53rJ4ki!!", "x-password": "BpbD2024!31" } }
+  )
+  .then((resp) => {
+    const token = resp.data.response.token;
+    
+    return axios.all([
+      axios.post(
+        "https://api-bpbd.jakarta.go.id/api-prod/bmkg/peringatanDiniCap",
+        {},
+        {
+          headers: {
+            "X-Username": "u53rJ4ki!!",
+            "X-Token": token,
+          },
+        }
+      ),
+      axios.post(
+        "https://api-bpbd.jakarta.go.id/api-prod/bmkg/prakicu-dki-prov",
+        {},
+        {
+          headers: {
+            "X-Username": "u53rJ4ki!!",
+            "X-Token": token,
+          },
+        }
+      )
+    ]);
+  })
+  .then(axios.spread(async (response1, response2) => {
+    console.log('Response 1:', response1.data);
+    await PeringatanDiniApi.update(
+      { json_data: response1.data },
+      { where: {} }
+    );
 
-          // axios.post(config.url + "/public/peringatan-dini-api", {
-          //   json_data: res.data
-          // }).then(res => {
-          //   console.log(res);
-          // });
-
-          await PeringatanDiniApi.update(
-            { json_data: res.data },
-            { where: {} }
-          );
-        })
-        .catch((err) => {
-          console.log(err);
-        });
-    })
-    .catch((err) => {
-      console.log(err);
-    });
+    console.log('Response 2:', response2.data);
+    await Prakicu.update(
+      { json_data: response2.data },
+      { where: {} }
+    );
+  }))
+  .catch((err) => {
+    console.log(err);
+  });
+  // Axios End
 });
 
 app.listen({ port: config.port }, () => {

@@ -29,6 +29,7 @@ const mCity = require("./city");
 const mDisctrict = require("./district");
 const mVillage = require("./village");
 const mPeringatanDiniApi = require("./peringatanDiniApi");
+const mPrakicu = require("./prakicu");
 
 const User = mUser(sequelize, Sequelize);
 const Role = mRole(sequelize, Sequelize);
@@ -58,6 +59,7 @@ const City = mCity(sequelize, Sequelize);
 const District = mDisctrict(sequelize, Sequelize);
 const Village = mVillage(sequelize, Sequelize);
 const PeringatanDiniApi = mPeringatanDiniApi(sequelize, Sequelize);
+const Prakicu = mPrakicu(sequelize, Sequelize);
 
 // Define Relations
 User.hasMany(UserRole);
@@ -218,5 +220,6 @@ module.exports = {
   City,
   District,
   Village,
-  PeringatanDiniApi
+  PeringatanDiniApi,
+  Prakicu
 };
