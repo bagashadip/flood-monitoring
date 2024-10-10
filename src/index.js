@@ -53,6 +53,7 @@ app.use((err, req, res, next) => {
 });
 
 var cron = require("node-cron");
+const { Op } = require("sequelize");
 
 cron.schedule("*/3 * * * *", async (req, res) => {
   const { PeringatanDiniApi, Prakicu } = require("./models/model");
@@ -101,7 +102,13 @@ cron.schedule("*/3 * * * *", async (req, res) => {
     console.log('Response 2:', response2.data);
     await Prakicu.update(
       { json_data: response2.data },
-      { where: {} }
+      {
+        where: {
+          prakicu_date: {
+            [Op.is]: null
+          }
+        }
+      }
     );
   }))
   .catch((err) => {

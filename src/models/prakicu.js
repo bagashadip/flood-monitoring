@@ -10,6 +10,7 @@ module.exports = (sequelize, DataTypes) => {
         defaultValue: DataTypes.UUIDV4,
       },
       json_data: DataTypes.JSON,
+      prakicu_date: DataTypes.STRING
     },
     {
         freezeTableName: true,
