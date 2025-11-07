@@ -1,1 +1,5 @@
 node_modules
+
+# Ignore leaked service account files
+pantau-banjir-jakarta-7638ba284b13.json
+pantau-*.json
