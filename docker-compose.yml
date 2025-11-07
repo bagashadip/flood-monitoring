@@ -17,7 +17,7 @@ services:
     image: postgres
     environment:
       POSTGRES_USER: plusjdba
-      POSTGRES_PASSWORD: "k-r6cy#s3v"
+      POSTGRES_PASSWORD: "test123"
       POSTGRES_DB: plusj
     ports:
       - "5455:5432"
